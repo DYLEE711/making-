@@ -1,17 +1,19 @@
 // 환경변수 불러오기
 require('dotenv').config();
+// mysql2 모듈 불러오기
+const mysql = require('mysql2/promise');
 
-// mysql 모듈 불러오기
-const mysql = require('mysql12/promise');
-
-// DB 연결 설정
-const dbConfig = {
-    host: process.env.DBHOST ,
-    user: process.env.DBUSER ,
-    password: process.env.DBPASSWORD ,
-    database: process.env.DBDATABASE ,
+// DB 연결 풀 생성
+const pool = mysql.createPool({
+    host: process.env.DBHOST,
+    user: process.env.DBUSER,
+    password: process.env.DBPASSWORD,
+    database: process.env.DBDATABASE,
     connectionLimit: 5,
-}; 
+});
+
+module.exports = pool;
+
 // 뷰 엔진 설정
 app.set(('view engine', 'ejs'));
 app.set('views', path.join(__dirname, 'views'));
