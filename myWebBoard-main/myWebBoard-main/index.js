@@ -2,6 +2,8 @@
 const express = require('express');
 // path 모듈
 const path = require('path');
+// 라우터 모듈
+const userRoutes = require('./routes/userRoutes');
 
 // 서버 생성
 const app = express();
@@ -17,10 +19,8 @@ app.use(express.static(path.join(__dirname, 'public')));
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 
-// 기본 홈페이지
-app.get('/', (req, res) => {
-    res.render('register');
-});
+// 사용자 라우터 연결
+app.use('/', userRoutes);
 
 // 서버 실행
 app.listen(PORT, '0.0.0.0', () => {
