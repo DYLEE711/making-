@@ -4,6 +4,8 @@ const express = require('express');
 const path = require('path');
 // 라우터 모듈
 const userRoutes = require('./routes/userRoutes');
+// crypto 모듈
+const crypto = require('crypto');
 
 // 서버 생성
 const app = express();
@@ -16,13 +18,27 @@ app.set('views', path.join(__dirname, 'views'));
 
 // 정적 파일 및 요청 본문 설정
 app.use(express.static(path.join(__dirname, 'public')));
-app.use(express.urlencoded({ extended: true }));
-app.use(express.json());
 
+// 바디파셔
+app.use(express.urlencoded({ extended: true })); //application/json 파싱
+app.use(express.json()); //application/x-www-form-unlencoded 파싱
+
+// 세션 설정
+const session = require('express-session');
+app.use(session({
+    secret: crypto.randomBytes(32).toString('hex');
+resae: false,
+    saveUninitalized: true,
+    cookie: {
+    maxAge: 1000*60*24
+}
+    }));
 // 사용자 라우터 연결
 app.use('/', userRoutes);
 
 // 서버 실행
 app.listen(PORT, '0.0.0.0', () => {
     console.log(`Server is running on http://localhost:${PORT}`);
+
+    
 });
