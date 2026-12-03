@@ -35,6 +35,9 @@ resave: false,
     }));
 
 // 라우터 미들웨어 등록
+app.get('/', (req, res) => {
+  res.redirect('/board');
+});
 app.use('/users', require('./routes/userRoutes'));
 app.use('/board', require('./routes/boardRoutes'));
 
