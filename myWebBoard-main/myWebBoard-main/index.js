@@ -37,6 +37,9 @@ resave: false,
 // 라우터 미들웨어 등록
 app.use('/users', require('./routes/userRoutes'));
 app.use('/board', require('./routes/boardRoutes'));
+app.get('/', (req, res) => {
+  res.redirect('/board');
+});
 
 // 서버 실행
 app.listen(PORT, '0.0.0.0', () => {
