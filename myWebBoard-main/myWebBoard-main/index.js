@@ -26,15 +26,17 @@ app.use(express.json()); //application/x-www-form-unlencoded 파싱
 // 세션 설정
 const session = require('express-session');
 app.use(session({
-    secret: crypto.randomBytes(32).toString('hex');
-resae: false,
-    saveUninitalized: true,
+    secret: crypto.randomBytes(32).toString('hex'),
+resave: false,
+    saveUninitialized: true,
     cookie: {
-    maxAge: 1000*60*24
+    maxAge: 1000*60*60*24
 }
     }));
-// 사용자 라우터 연결
-app.use('/', userRoutes);
+
+// 라우터 미들웨어 등록
+app.use('/users', require('./routes/userRoutes'));
+app.use('/board', require('./routes/boardRoutes'));
 
 // 서버 실행
 app.listen(PORT, '0.0.0.0', () => {
