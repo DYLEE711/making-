@@ -40,13 +40,10 @@ app.get('/', (req, res) => {
 });
 app.use('/users', require('./routes/userRoutes'));
 app.use('/board', require('./routes/boardRoutes'));
-app.get('/', (req, res) => {
-  res.redirect('/board');
-});
 
 // 서버 실행
 app.listen(PORT, '0.0.0.0', () => {
-    console.log(`Server is running on http://localhost:${PORT}`);
-
-    
+  console.log(`Server is running on http://localhost:${PORT}`);
 });
+    
+
