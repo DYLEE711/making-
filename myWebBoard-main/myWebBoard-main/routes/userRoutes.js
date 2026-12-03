@@ -29,8 +29,8 @@ router.route('/reg')
         // 사용자 추가
     try {
         let sql = `insert into user values ('${userid}', password('${passwd}'), '${name}', '${email}', now())`;
-    let [res] = await dbConn.query(sql);
-    console.log('사용자 등록 성공;', res);
+    let [results] = await dbConn.query(sql);
+    console.log('사용자 등록 성공;', results);
     return res.render('register_res', { error: false, name: name});
   } catch(err){
     console.error('쿼리 실행 오류:', err);
