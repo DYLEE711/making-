@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>글보기</title>
+</head>
+<body>
+    <table>
+      <tr>
+        <td>작성자:</td>
+        <td><%= row.userid %></td>
+      </tr>
+      <tr>
+        <td>제목:</td>
+        <td><%= row.title %></td>
+      </tr>
+       <tr>
+        <td>작성일:</td>
+        <td><%= row.reg_date %></td>
+      </tr>
+      <tr>
+        <td>조회수:</td>
+        <td><%= row.hit %></td>
+      </tr>
+      <tr>
+        <td>내용:</td>
+        <!-- html 출력 %= 대신 %- 사용-->
+        <td><%= row.content %></td>
+      </tr>
+      </table>
+      <table>
+        <tr>
+           <td>
+  <a href="/board/edit/<%= row.idx %>">[수정]</a>
+</td>
+<td>
+  <a href="/board/delete/<%= row.idx %>">[삭제]</a>
+</td>
+            </td>
+        </tr>
+      </table>
+      <tr>
+        <td colspan="2">
+          <input type="reset" value="초기화">
+          <input type="submit" value="글등록">
+        </td>
+      </tr>
+    </table>
+  </form>
+</body>
+</html>
