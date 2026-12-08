@@ -10,7 +10,8 @@ const pool = mysql.createPool({
     user: process.env.DBUSER,
     password: process.env.DBPASSWORD,
     database: process.env.DBDATABASE,
-    connectionLimit: 5,
+    connectionLimit: 5, 
+    dateStrings: true
 });
 
 module.exports = pool;
