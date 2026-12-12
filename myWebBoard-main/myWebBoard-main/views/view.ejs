@@ -117,7 +117,7 @@
   </tr>
 </table>
        <div class="view-actions">
-  <button type="button" onclick="location.href='/board/list/<%= listPage || 1 %>'">목록</button>
+  <button type="button" onclick="location.href='/board/list/<%= listPage ?? 0 %>'">목록</button>
   <% if (currentUser === row.userid) { %>
     <button type="button" onclick="location.href='/board/edit/<%= row.idx %>'">수정</button>
     <button type="button" onclick="location.href='/board/del/<%= row.idx %>'">삭제</button>
