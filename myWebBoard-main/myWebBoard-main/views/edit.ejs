@@ -37,7 +37,7 @@
 </head>
 <body>
     <h1>글수정</h1>
- <form name="edit" action="/board/edit/<%= row.idx %>" method="post">
+<form name="edit" action="/board/edit/<%= row.idx %>" method="post" onsubmit="if (!this.title.value.trim() || !this.content.value.trim()) { alert('제목과 내용을 모두 입력해 주세요.'); return false; }">
     <table>
       <tr>
         <td>작성자:</td>
