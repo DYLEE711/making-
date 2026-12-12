@@ -36,8 +36,12 @@ resave: false,
 
 // 라우터 미들웨어 등록
 app.get('/', (req, res) => {
-  res.redirect('/board');
+  if (req.session && req.session.userid) {
+    return res.redirect('/board/list');
+  }
+  return res.redirect('/users/login');
 });
+
 app.use('/users', require('./routes/userRoutes'));
 app.use('/board', require('./routes/boardRoutes'));
 
