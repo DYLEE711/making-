@@ -69,7 +69,7 @@ let [rows] = await dbConn.query(sql);
 
   //글 보기
   router.route('/view/:idx')
-  .get(async ({ req, res }) => {
+  .get(async (req, res) => {
   // 글번호 파라미터 받기
   let idx = req.params.idx;
 
@@ -86,6 +86,8 @@ let [rows] = await dbConn.query(sql);
     let sql = `select * from board where idx = ${idx}`;
     let [rows] = await dbConn.query(sql);
     if (rows.length == 0) return res.status(400).send('글이 존재하지 않습니다.');
+    // 개행 처리
+    rows[0].content = nl2br(rows[0].content);
     return res.render('view', { row: rows[0] });
   } catch (err) {
     console.error(`${idx} 번호글 조회 오류:`, err);
@@ -95,11 +97,23 @@ let [rows] = await dbConn.query(sql);
 
 //글 수정
 router.route('/edit/:idx')
-.get((req, res) => {
+.get(async (req, res) => {
     let idx = req.params.idx;
-    return res.render('edit', { idx });
-  })
+     // 글 조회
+    // db 연결
+    let dbConn = require('../db/dbConnect');
 
+  try {
+    // 해당 글 불러오기
+    let sql = `select * from board where idx = ${idx}`;
+    let [rows] = await dbConn.query(sql);
+    if (rows.length == 0) return res.status(400).send('글이 존재하지 않습니다.');
+    return res.render('edit', { row: rows[0] });
+  } catch (err) {
+    console.error(`${idx} 번호글 조회 오류:`, err);
+    return res.status(400).send('글 조회 오류');
+  }
+})
   .post(async (req, res) => {
     let idx = req.params.idx;
     // post data 가져오기
@@ -107,7 +121,6 @@ router.route('/edit/:idx')
     if (!userid || !title || !content) {
       return res.status(400).send('필수값이 입력되지 않았습니다.');
     }
-
     // db 연결
     let dbConn = require('../db/dbConnect');
 
@@ -133,12 +146,12 @@ return res.render('del', {idx: idx});
     // db 연결
     let dbConn = require('../db/dbConnect');
     try{
-      let sql = 'delete from board where idx = ${idx}';
+      let sql = `delete from board where idx = ${idx}`;
       let [results] = await dbConn.query(sql);
       return res.render('del_res', {error: false});
     } catch(err) {
-      console.error('update 쿼리 오류:', err);
-      return res.status(500).render('edit_res', { error: true });
+      console.error('delete 쿼리 오류:', err);
+      return res.status(500).render('del_res', { error: true });
     }
   });
 
