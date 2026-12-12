@@ -66,7 +66,7 @@ router.route('/login')
             // 세션에 사용자 정보 저장
             req.session.userid = userid;
             req.session.name = name;
-            return res.render('login_res', {error: false, name: name});
+            return res.redirect('/board/list');
         } catch (err) {
             console.error('select 쿼리 실행 오류 발생:', err);
             return res.status(400).send('쿼리 실행 오류');
@@ -83,4 +83,21 @@ router.route('/login')
         }
         return res.status(200).send(`사용자 정보: ${userid} / ${name}`);
     })
+    
+    // 로그아웃 처리
+router.get('/logout', (req, res) => {
+  if (!req.session) {
+    return res.redirect('/users/login');
+  }
+
+  req.session.destroy((err) => {
+    if (err) {
+      console.error('세션 파기 오류:', err);
+      return res.status(500).send('로그아웃 중 오류가 발생했습니다.');
+    }
+    res.clearCookie('connect.sid');
+    return res.redirect('/users/login');
+  });
+});
 module.exports = router;
+

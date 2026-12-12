@@ -3,18 +3,49 @@
 <head>
   <meta charset="UTF-8">
   <title>글수정</title>
+  <style>
+  body {
+    font-family: sans-serif;
+    color: #222;
+    margin: 20px;
+  }
+  h1 {
+    margin-bottom: 14px;
+  }
+  input[type="text"],
+  input[type="password"],
+  textarea {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid #999;
+    padding: 8px 10px;
+    font-size: 14px;
+    background-color: #ffffff;
+  }
+  button {
+    border: 1px solid #888;
+    background-color: #e9eef5;
+    color: #111;
+    padding: 6px 12px;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  button:hover {
+    background-color: #dce5f0;
+  }
+</style>
 </head>
 <body>
     <h1>글수정</h1>
-  <form name="write" action="/board/write" method="post">
+ <form name="edit" action="/board/edit/<%= row.idx %>" method="post">
     <table>
       <tr>
         <td>작성자:</td>
-        <td><input type="text" name="userid" value="<%row.userid>" readonly required></td>
+        <td><input type="text" name="userid" value="<%=row.userid%>" readonly required></td>
       </tr>
       <tr>
         <td>제목:</td>
-        <td><input type="text" name="title" placeholder="제목 입력" value="<%=row.title%> required></td>
+        <td><input type="text" name="title" placeholder="제목 입력" value="<%=row.title%>" required></td>
       </tr>
       <tr>
         <td>내용:</td>
@@ -22,8 +53,9 @@
       </tr>
       <tr>
         <td colspan="2">
+          <input type="submit" value="수정">
           <input type="reset" value="초기화">
-          <input type="submit" value="취소" onclick="history.go(-1)">
+          <input type="button" value="취소" onclick="history.go(-1)">
         </td>
       </tr>
     </table>

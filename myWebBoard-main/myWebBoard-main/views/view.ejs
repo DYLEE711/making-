@@ -2,50 +2,126 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8">
+  <style>
+  body {
+    font-family: sans-serif;
+    color: #222;
+    margin: 20px;
+  }
+  h1 {
+    margin-bottom: 14px;
+  }
+  input[type="text"],
+  input[type="password"],
+  textarea {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid #999;
+    padding: 8px 10px;
+    font-size: 14px;
+    background-color: #ffffff;
+  }
+  button {
+    border: 1px solid #888;
+    background-color: #e9eef5;
+    color: #111;
+    padding: 6px 12px;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  button:hover {
+    background-color: #dce5f0;
+  }
+</style>
+<style>
+  body {
+    font-family: sans-serif;
+    color: #222;
+    margin: 20px;
+  }
+  h1 {
+    margin-bottom: 14px;
+    color: #111;
+  }
+  table.view-table {
+    width: 100%;
+    max-width: 720px;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-size: 14px;
+    color: #222;
+  }
+  table.view-table th,
+  table.view-table td {
+    border: 1px solid #999;
+    padding: 8px 12px;
+    vertical-align: top;
+    word-break: break-word;
+  }
+  table.view-table th {
+    background-color: #e9eef5;
+    font-weight: 700;
+    color: #111;
+    text-align: center;
+  }
+  table.view-table td {
+    background-color: #ffffff;
+  }
+  /* 내용 칸: 정사각형 비율(1:1)로 크게 확보 */
+  td.content-cell {
+    aspect-ratio: 1 / 1;
+    width: 100%;
+    padding: 14px;
+    white-space: pre-wrap;
+    overflow-y: auto;
+  }
+  .view-actions {
+    margin-top: 14px;
+  }
+  .view-actions a,
+  .view-actions button {
+    display: inline-block;
+    border: 1px solid #888;
+    background-color: #e9eef5;
+    color: #111;
+    padding: 6px 12px;
+    font-size: 14px;
+    text-decoration: none;
+    cursor: pointer;
+    margin-right: 6px;
+  }
+  .view-actions a:hover,
+  .view-actions button:hover {
+    background-color: #dce5f0;
+  }
+</style>
   <title>글보기</title>
 </head>
 <body>
-    <table>
-      <tr>
-        <td>작성자:</td>
-        <td><%= row.userid %></td>
-      </tr>
-      <tr>
-        <td>제목:</td>
-        <td><%= row.title %></td>
-      </tr>
-       <tr>
-        <td>작성일:</td>
-        <td><%= row.reg_date %></td>
-      </tr>
-      <tr>
-        <td>조회수:</td>
-        <td><%= row.hit %></td>
-      </tr>
-      <tr>
-        <td>내용:</td>
-        <!-- html 출력 %= 대신 %- 사용-->
-        <td><%= row.content %></td>
-      </tr>
-      </table>
-      <table>
-        <tr>
-           <td>
-  <a href="/board/edit/<%= row.idx %>">[수정]</a>
-</td>
-<td>
-  <a href="/board/del/<%= row.idx %>">[삭제]</a>
-</td>
-            </td>
-        </tr>
-      </table>
-      <tr>
-        <td colspan="2">
-          <input type="reset" value="초기화">
-          <input type="submit" value="글등록">
-        </td>
-      </tr>
-    </table>
-  </form>
+    <table class="view-table">
+  <tr>
+    <th>작성자</th>
+    <th>제목</th>
+    <th>작성일</th>
+    <th>조회수</th>
+  </tr>
+  <tr>
+    <td><%= row.userid %></td>
+    <td><%= row.title %></td>
+    <td><%= row.reg_date %></td>
+    <td><%= row.hit %></td>
+  </tr>
+  <tr>
+    <th>내용</th>
+    <td colspan="3" class="content-cell"><%- row.content %></td>
+  </tr>
+</table>
+       <div class="view-actions">
+  <button type="button" onclick="location.href='/board/list/<%= listPage || 1 %>'">목록</button>
+  <% if (currentUser === row.userid) { %>
+    <button type="button" onclick="location.href='/board/edit/<%= row.idx %>'">수정</button>
+    <button type="button" onclick="location.href='/board/del/<%= row.idx %>'">삭제</button>
+  <% } %>
+</div>
 </body>
 </html>
