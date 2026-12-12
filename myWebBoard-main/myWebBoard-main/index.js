@@ -25,14 +25,21 @@ app.use(express.json()); //application/x-www-form-unlencoded 파싱
 
 // 세션 설정
 const session = require('express-session');
-app.use(session({
-    secret: crypto.randomBytes(32).toString('hex'),
-resave: false,
-    saveUninitialized: true,
+
+app.set('trust proxy', 1); // Render 같은 HTTPS 프록시 환경에서 쿠키 인식
+
+app.use(
+  session({
+    secret: process.env.SESSION_SECRET || crypto.randomBytes(32).toString('hex'),
+    resave: false,
+    saveUninitialized: false,
     cookie: {
-    maxAge: 1000*60*60*24
-}
-    }));
+      maxAge: 1000 * 60 * 60 * 24,
+      secure: process.env.NODE_ENV === 'production',
+      sameSite: 'lax',
+    },
+  })
+);
 
 // 라우터 미들웨어 등록
 app.get('/', (req, res) => {
